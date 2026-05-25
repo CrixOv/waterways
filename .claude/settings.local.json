@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\micha\\\\Development\\\\WaterWays\\\\waterways\" -Depth 1 -Force)",
+      "Bash(Select-Object -Property Name, FullName)",
+      "Bash(npx tsc *)",
+      "Bash(gradlew.bat app:assembleDebug -x lint -x test --configure-on-demand --build-cache -PreactNativeDevServerPort=8081 -PreactNativeArchitectures=x86_64,arm64-v8a)",
+      "PowerShell(Get-ChildItem \"C:\\\\Program Files\\\\Java\" -ErrorAction SilentlyContinue; \\(Get-Command java\\).Source; $env:JAVA_HOME)",
+      "PowerShell([System.IO.Directory]::GetDirectories\\(\"C:\\\\Program Files\\\\Android\\\\Android Studio\"\\) | ForEach-Object { Split-Path $_ -Leaf })",
+      "PowerShell(& \"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\\\\bin\\\\java.exe\" -version 2>&1)",
+      "PowerShell(& \"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\platform-tools\\\\adb.exe\" devices 2>&1)",
+      "Bash(curl -s -X POST \"https://overpass-api.de/api/interpreter\" --data-urlencode \"data=[out:json][timeout:10];node['waterway'='lock']\\(49.8,13.9,50.3,14.9\\);out body;\" -o /dev/null -w \"%{http_code} %{size_download}b\")",
+      "Bash(curl -s -X POST https://overpass.kumi.systems/api/interpreter --data-urlencode 'data=[out:json][timeout:20];\\(way[\"waterway\"][\"boat\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"motorboat\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"navigation\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"ref:rzv\"~\".\"]\\(49.9,14.2,50.2,14.7\\);\\);out tags;' -w '\\\\nHTTP %{http_code}  čas: %{time_total}s  prvků: ')",
+      "Bash(curl -s -X POST https://overpass.kumi.systems/api/interpreter --data-urlencode 'data=[out:json][timeout:5];\\(way[\"waterway\"][\"boat\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"motorboat\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"navigation\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"ref:rzv\"~\".\"]\\(49.9,14.2,50.2,14.7\\);\\);out tags;')",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(len\\(d['elements']\\), 'ways, vzorky:', [e.get\\('tags',{}\\).get\\('name','?'\\) for e in d['elements'][:5]]\\)\")",
+      "Bash(curl -s -X POST https://overpass.kumi.systems/api/interpreter --data-urlencode 'data=[out:json][timeout:20];\\(way[\"waterway\"][\"boat\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"motorboat\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"navigation\"=\"yes\"]\\(49.9,14.2,50.2,14.7\\);way[\"waterway\"][\"ref:rzv\"~\".\"]\\(49.9,14.2,50.2,14.7\\);\\);out tags;' -w '\\\\nHTTP %{http_code}  čas: %{time_total}s')",
+      "Bash(curl -s -X POST https://overpass.kumi.systems/api/interpreter --data-urlencode 'data=[out:json][timeout:30];\\(way[\"waterway\"][\"boat\"=\"yes\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"motorboat\"=\"yes\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"ship\"=\"yes\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"navigation\"=\"yes\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"seamark:type\"=\"waterway\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"ref:rzv\"~\".\"]\\(50.000,14.348,50.151,14.528\\);way[\"route\"=\"ferry\"][\"motorboat\"!=\"no\"]\\(50.000,14.348,50.151,14.528\\);\\);out body geom;' -w '\\\\nHTTP %{http_code}  čas: %{time_total}s  velikost: %{size_download}B')",
+      "Bash(curl -s -X POST https://overpass.openstreetmap.fr/api/interpreter --data-urlencode 'data=[out:json][timeout:30];\\(way[\"waterway\"][\"boat\"=\"yes\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"ship\"=\"yes\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"navigation\"=\"yes\"]\\(50.000,14.348,50.151,14.528\\);way[\"waterway\"][\"seamark:type\"=\"waterway\"]\\(50.000,14.348,50.151,14.528\\);way[\"route\"=\"ferry\"][\"motorboat\"!=\"no\"]\\(50.000,14.348,50.151,14.528\\);\\);out body geom;' -w '\\\\nHTTP %{http_code}  čas: %{time_total}s  velikost: %{size_download}B')",
+      "Bash(curl -s -X POST https://overpass.openstreetmap.fr/api/interpreter --data-urlencode 'data=[out:json][timeout:20];\\(way[\"waterway\"][\"boat\"=\"yes\"]\\(49.9,14.2,50.3,14.7\\);way[\"waterway\"][\"ship\"=\"yes\"]\\(49.9,14.2,50.3,14.7\\);way[\"waterway\"][\"navigation\"=\"yes\"]\\(49.9,14.2,50.3,14.7\\);way[\"waterway\"][\"seamark:type\"=\"waterway\"]\\(49.9,14.2,50.3,14.7\\);way[\"waterway\"][\"ref:rzv\"~\".\"]\\(49.9,14.2,50.3,14.7\\);\\);out tags;')",
+      "Bash(curl -s -X POST https://overpass.openstreetmap.fr/api/interpreter --data-urlencode 'data=[out:json][timeout:20];way[\"waterway\"=\"river\"][\"name\"~\"Vltava|Labe|Elbe|Berounka\"]\\(49.9,14.2,50.3,14.7\\);out tags;')",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\micha\\\\Development\\\\WaterWays\\\\waterways\" | Where-Object { -not $_.PSIsContainer } | Select-Object Name)",
+      "PowerShell(try { $response = Invoke-WebRequest -Uri \"http://localhost:8081/index.bundle?platform=android&dev=true&hot=false\" -TimeoutSec 30 -UseBasicParsing; Write-Host \"Bundle loaded OK, size: $\\($response.Content.Length\\)\" } catch { Write-Host \"Bundle error: $_\" })",
+      "PowerShell(adb devices 2>&1)",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(npx expo --version 2>$null)",
+      "PowerShell(flutter --version 2>$null)",
+      "PowerShell(& \"$env:LOCALAPPDATA\\\\Android\\\\Sdk\\\\platform-tools\\\\adb.exe\" logcat -d -s ReactNativeJS 2>&1 | Select-Object -Last 60)"
+    ]
+  }
+}
